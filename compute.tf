@@ -88,9 +88,27 @@ resource "aws_lb" "app" {
   drop_invalid_header_fields = true
   enable_deletion_protection = false
 
+  # Integration with the Security layer (security.tf): ALB access logs to the
+  # shared audit bucket under alb/. Off by default via
+  # var.enable_alb_access_logs (declared in security.tf) so the default plan
+  # stays at zero extra cost; enable it for the demo or when HTTP-level
+  # auditing is needed. Delivery is free and only S3 storage is billed. The
+  # bucket policy grants the ELB log delivery service write access.
+  dynamic "access_logs" {
+    for_each = var.enable_alb_access_logs ? [1] : []
+
+    content {
+      bucket  = aws_s3_bucket.logs.id
+      prefix  = "alb"
+      enabled = true
+    }
+  }
+
   tags = {
     Name = "${local.name_prefix}-alb"
   }
+
+  depends_on = [aws_s3_bucket_policy.logs]
 }
 
 # --- Target group -------------------------------------------------------------
