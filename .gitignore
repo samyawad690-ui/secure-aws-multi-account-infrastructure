@@ -54,3 +54,8 @@ terraform.rc
 *.key
 credentials
 credentials.*
+
+# Local Terraform plan files
+/tfplan*
+/plan-review.txt
+*.tfplan

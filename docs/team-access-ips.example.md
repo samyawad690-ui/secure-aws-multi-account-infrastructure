@@ -6,11 +6,11 @@ Actual IP addresses are intentionally not stored in this repository.
 
 | Team Member | Public IP CIDR |
 |---|---|
-| Samy Awad | `<156.197.147.111>/32` |
-| Mohamed Ayad | `<156.199.139.234>/32` |
-| Kareem Hamdi | `<156.161.93.117>/32` |
-| Moaaz Ehab | `<196.150.140.247>/32` |
-| Haitham Mohamed | `<197.53.6.87>/32` |
+| Samy Awad | `YOUR_PUBLIC_IP/32` |
+| Mohamed Ayad | `YOUR_PUBLIC_IP/32` |
+| Kareem Hamdi | `YOUR_PUBLIC_IP/32` |
+| Moaaz Ehab | `YOUR_PUBLIC_IP/32` |
+| Haitham Mohamed | `YOUR_PUBLIC_IP/32` |
 
 ## Notes
 
